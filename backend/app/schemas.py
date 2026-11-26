@@ -29,3 +29,23 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class DeployPreviewPayload(BaseModel):
+    node: str
+    labels: list[str] = Field(default_factory=list)
+
+
+class DeployConfirmPayload(BaseModel):
+    preview_id: str
+
+
+class PendingResolvePayload(BaseModel):
+    key: str
+    action: str
+
+
+class TagTransferPayload(BaseModel):
+    label: str
+    from_node: str
+    target_node: str
